@@ -4,23 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alarm Clock</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body> 
-    <div class="wrapped">
-        <img src=""C:\Users\baira\Desktop\VISUAL STUDIO CODE PROJ\clock.png" alt="alarm clock" class="alarm-clock">
+    <div class="wrapper">
+        <!-- Use a relative path if clock.png is in the same project folder -->
+        <img src="no alarm png.png" alt="alarm-clock">
         <h1>08:08:00 PM</h1>
-         <div class="content">
-             <div class="column">
+        <div class="content">
+            <div class="column">
+                <select>
+                    <option value="Hour" selected hidden>Hour</option>
                 </select>
-                 <option value="Hour"selected hidden></option>
-                 <option value="01">01</option>
-                 <option value="02">02</option>
-                 <option value="03">03</option>
+            </div>
+            <div class="column">
+                <select>
+                    <option value="Minute" selected hidden>Minute</option>
+                </select>  
+            </div>
+            <div class="column">
+                <select>
+                    <option value="AM/PM" selected hidden>AM/PM</option>
+                </select>  
+            </div>         
+        </div>
 
-                </select>
-             </div>
-         </div>
-    </div>        
-</div>  
+        <button>Set Alarm</button>
+        <script src="script.js"></script>
 </body>
 </html>
