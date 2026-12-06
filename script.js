@@ -3,7 +3,7 @@ const content = document.querySelector(".content");
 const selectMenu = document.querySelectorAll("select");
 const setAlarmBtn = document.querySelector("button");
 
-let alarmTime;
+let alarmTime,isAlarmSet = false;
 const ringTone = new Audio("rick-roll_B9ZrDk1.mp3"); 
 for (let i = 12; i > 0; i--) {
         i = i < 10 ? "0" + i : i;
@@ -40,14 +40,26 @@ setInterval(() => {
         ringTone.play();
         ringTone.loop = true;
      }
-
 },1000)
-function setAlarm() {
-    let time = `${selectMenu[0].value}:${selectMenu[1].value} ${selectMenu[2].value}`;
+function setAlarm(){
+    if(isAlarmSet) {
+        alarmTime = "";
+        ringTone.pause();
+        content.classList.remove("disable");
+        setAlarmBtn.innerText = "Set Alarm";
+        isAlarmSet = false;
+        return;
+    }
+    let hour =selectMenu[0].value;
+    let minute = selectMenu[1].value;
+    let ampm = selectMenu[2].value;
+    let time = `${hour}:${minute} ${ampm}`;
     if(time.includes("Hour") || time.includes("Minute") || time.includes("AM/PM")) {
-        alert("Please, select a valid time to set Alarm!");
+       return alert("Please, select a valid time to set Alarm!");
     }
     alarmTime = time;
+    isAlarmSet = true;
     content.classList.add("disable")
+    setAlarmBtn.innerText = "Clear Alarm";
 }
 setAlarmBtn.addEventListener("click", setAlarm);
