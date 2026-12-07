@@ -9,7 +9,7 @@ I have basically created this  very easy to use alarm web with a pink theme ;D i
 
 
 ## now how to use it?   
-**Live Demo:** open it directly on your browser via gitgub pages i.e  (https://stay-boop.github.io/alarm-/)
+**Live Demo:** open it directly on your browser via github pages i.e  (https://stay-boop.github.io/alarm-/)
 
 - **Run locally:**  
 download this repo('alarm-')
