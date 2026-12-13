@@ -72,9 +72,10 @@ body{
 }
 .wrapper > select {
     font-family:"fredoka","comic sans MS","trebuchet MS",cursive,sans-serif;
-    background:url("blue.gif.gif")center;
+    background:url("pink.gif.gif")center;
     color: #e7e2d7;
-    border: 2px solid #7275d5;
+    border: 3px solid #d572a0;
     border-radius: 1000px;
-    padding: None 110px;
+    padding: none 11px;
+    margin-top: 5px;
 }

@@ -100,6 +100,18 @@ snoozbtn.addEventListener("click", () => {
         ringTone.currentTime =0;
         ringTone.play();
         ringTone.loop = true;
-        snoozMins.style.display = "block";
+        snoozbtn.style.display = "block";
     }, mins);
+});
+
+const ringtonePick = document.createElement("select");
+ringtonePick.innerHTML = `
+    <option value="rick-roll_B9ZrDk1.mp3">Rick Roll</option>
+    <option value="alert_meme.mp3">Alert Meme</option>
+    <option value="chicken_roar.mp3">Chicken Roar</option>
+`;
+document.querySelector(".wrapper").appendChild(ringtonePick);
+ringtonePick.addEventListener("change", () => {
+    ringTone.src = ringtonePick.value;
+    ringTone.load();
 });
