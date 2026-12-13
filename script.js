@@ -37,6 +37,8 @@ setInterval(() => {
      s = s < 10 ? "0" + s : s;
      currentTime.innerText = `${h}:${m}:${s} ${ampm}`;
      if(alarmTime == `${h}:${m} ${ampm}`) {
+        alarmTime = "";
+        ringTone.currentTime = 0;
         ringTone.play();
         ringTone.loop = true;
         snoozbtn.style.display = "block";
@@ -44,11 +46,16 @@ setInterval(() => {
 },1000)
 function setAlarm(){
     if(isAlarmSet) {
+        clearTimeout(snoozTimeoutId);
+        snoozTimeoutId = null;
         alarmTime = "";
         ringTone.pause();
+        ringTone.currentTime = 0;
+        snoozbtn.style.display = "block";
         content.classList.remove("disable");
         setAlarmBtn.innerText = "Set Alarm";
         isAlarmSet = false;
+        selectMenu.forEach((s) => s.selectedIndex = 0);
         return;
     }
     let hour =selectMenu[0].value;
@@ -64,30 +71,35 @@ function setAlarm(){
     setAlarmBtn.innerText = "Clear Alarm";
 }
 setAlarmBtn.addEventListener("click", setAlarm);
-
-let snoozTime =null;
+let snoozTimeoutId = null;
 const snoozbtn = document.createElement("button");
-snoozbtn.innerText = "Snooze 5 min";
-snoozbtn.style.display = "block";
 document.querySelector(".wrapper").appendChild(snoozbtn);
 const snoozMins = document.createElement("select");
 for (let i = 1; i <= 10; i++) {
-    const o = option = document.createElement("option");
+    const o =  document.createElement("option");
     o.value = i;
     o.textContent = i;
     snoozMins.appendChild(o);
 }
+snoozbtn.innerText = "Snooze " + snoozMins.value + " min";
 document.querySelector(".wrapper").appendChild(snoozMins);
 snoozMins.addEventListener("change", () => {
-    snoozbtn.innerText ="snooze"+ snoozMins.value + " min";
+    const mins = Number(snoozMins.value);
+    snoozbtn.innerText ="Snooze" + snoozMins.value + " min";
 });
+
 snoozbtn.addEventListener("click", () => {
+    snoozbtn.innerText = `Snooze ${snoozMins.value} min`;
     const mins = Number(snoozMins.value)*60*1000;
-    setTimeout(() => {
+    clearTimeout(snoozTimeoutId);
+    snoozbtn.style.display = "none";
+    alarmTime ="";
+    ringTone.pause();
+    ringTone.currentTime = 0;
+    snoozTimeoutId = setTimeout(() => {
+        ringTone.currentTime =0;
         ringTone.play();
         ringTone.loop = true;
-        snoozbtn.style.display = "block";
+        snoozMins.style.display = "block";
     }, mins);
-    snoozTime = Date.now() + mins;
-    alarmTime = "";ringTone.pause();
 });
