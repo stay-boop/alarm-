@@ -39,6 +39,7 @@ setInterval(() => {
      if(alarmTime == `${h}:${m} ${ampm}`) {
         ringTone.play();
         ringTone.loop = true;
+        snoozbtn.style.display = "block";
      }
 },1000)
 function setAlarm(){
@@ -63,3 +64,30 @@ function setAlarm(){
     setAlarmBtn.innerText = "Clear Alarm";
 }
 setAlarmBtn.addEventListener("click", setAlarm);
+
+let snoozTime =null;
+const snoozbtn = document.createElement("button");
+snoozbtn.innerText = "Snooze 5 min";
+snoozbtn.style.display = "block";
+document.querySelector(".wrapper").appendChild(snoozbtn);
+const snoozMins = document.createElement("select");
+for (let i = 1; i <= 10; i++) {
+    const o = option = document.createElement("option");
+    o.value = i;
+    o.textContent = i;
+    snoozMins.appendChild(o);
+}
+document.querySelector(".wrapper").appendChild(snoozMins);
+snoozMins.addEventListener("change", () => {
+    snoozbtn.innerText ="snooze"+ snoozMins.value + " min";
+});
+snoozbtn.addEventListener("click", () => {
+    const mins = Number(snoozMins.value)*60*1000;
+    setTimeout(() => {
+        ringTone.play();
+        ringTone.loop = true;
+        snoozbtn.style.display = "block";
+    }, mins);
+    snoozTime = Date.now() + mins;
+    alarmTime = "";ringTone.pause();
+});

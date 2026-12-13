@@ -63,10 +63,18 @@ body{
     border: none;
     outline: none;
     background:url("motion.gif")center;
-    color: #dbd1ba;
+    color: #e2d0a7;
     cursor: pointer;
     font-size: 20px;
     padding: 17px 0;
     margin-top: 20px;
     border-radius: 5px;
+}
+.wrapper > select {
+    font-family:"fredoka","comic sans MS","trebuchet MS",cursive,sans-serif;
+    background:url("blue.gif.gif")center;
+    color: #e7e2d7;
+    border: 2px solid #7275d5;
+    border-radius: 1000px;
+    padding: None 110px;
 }
