@@ -116,3 +116,5 @@ ringtonePick.addEventListener("change", () => {
     ringTone.src = ringtonePick.value;
     ringTone.load();
 });
+snoozMins.insertAdjacentText("afterend", " pick snooze duration");
+ringtonePick.insertAdjacentText("afterend", " pick ringtone");
