@@ -4,7 +4,10 @@ const selectMenu = document.querySelectorAll("select");
 const setAlarmBtn = document.querySelector("button");
 
 let alarmTime,isAlarmSet = false;
-const ringTone = new Audio("rick-roll_B9ZrDk1.mp3"); 
+const ringTone = new Audio("rick-roll_B9ZrDk1.mp3");
+let snoozTimeoutId = null;
+const snoozbtn = document.createElement("button");
+document.querySelector(".wrapper").appendChild(snoozbtn); 
 for (let i = 12; i > 0; i--) {
         i = i < 10 ? "0" + i : i;
         let option = `<option value="${i}">${i}</option>`;
@@ -39,7 +42,7 @@ setInterval(() => {
      if(alarmTime == `${h}:${m} ${ampm}`) {
         alarmTime = "";
         ringTone.currentTime = 0;
-        ringTone.play();
+        ringTone.play().catch(() => {});
         ringTone.loop = true;
         snoozbtn.style.display = "block";
      }
@@ -51,7 +54,7 @@ function setAlarm(){
         alarmTime = "";
         ringTone.pause();
         ringTone.currentTime = 0;
-        snoozbtn.style.display = "block";
+        snoozbtn.style.display = "none";
         content.classList.remove("disable");
         setAlarmBtn.innerText = "Set Alarm";
         isAlarmSet = false;
@@ -63,7 +66,7 @@ function setAlarm(){
     let ampm = selectMenu[2].value;
     let time = `${hour}:${minute} ${ampm}`;
     if(time.includes("Hour") || time.includes("Minute") || time.includes("AM/PM")) {
-       return alert("Please, select a valid time to set Alarm!");
+       return alert("Please, select a valid time to set Alarm gng!");
     }
     alarmTime = time;
     isAlarmSet = true;
@@ -71,9 +74,6 @@ function setAlarm(){
     setAlarmBtn.innerText = "Clear Alarm";
 }
 setAlarmBtn.addEventListener("click", setAlarm);
-let snoozTimeoutId = null;
-const snoozbtn = document.createElement("button");
-document.querySelector(".wrapper").appendChild(snoozbtn);
 const snoozMins = document.createElement("select");
 for (let i = 1; i <= 10; i++) {
     const o =  document.createElement("option");
@@ -83,9 +83,10 @@ for (let i = 1; i <= 10; i++) {
 }
 snoozbtn.innerText = "Snooze " + snoozMins.value + " min";
 document.querySelector(".wrapper").appendChild(snoozMins);
+snoozbtn.style.display = "none";
 snoozMins.addEventListener("change", () => {
     const mins = Number(snoozMins.value);
-    snoozbtn.innerText ="Snooze" + snoozMins.value + " min";
+    snoozbtn.innerText ="Snooze " + snoozMins.value + " min";
 });
 
 snoozbtn.addEventListener("click", () => {
@@ -98,7 +99,7 @@ snoozbtn.addEventListener("click", () => {
     ringTone.currentTime = 0;
     snoozTimeoutId = setTimeout(() => {
         ringTone.currentTime =0;
-        ringTone.play();
+        ringTone.play().catch(() => {});
         ringTone.loop = true;
         snoozbtn.style.display = "block";
     }, mins);

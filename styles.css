@@ -43,7 +43,8 @@ body{
     border-radius: 5px;
     border: 1px solid ;
     width: calc(100%/3 - 5px);
-}.conetnt.disable.column{
+}
+.content.disable .column{
     opacity: 0.6;
     pointer-events: none;
 }   
